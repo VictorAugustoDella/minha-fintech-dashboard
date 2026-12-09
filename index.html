@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Visão geral demonstrativa da conta pessoal Minha Fintech em outubro de 2026.">
   <title>Visão geral | Minha Fintech</title>
   <link rel="stylesheet" href="./css/tailwind.css">
@@ -118,28 +118,28 @@
 
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
-  <div class="app-shell grid min-h-screen lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]">
-    <aside class="sidebar flex min-w-0 flex-col bg-surface" aria-label="Menu da conta">
-      <div class="brand flex items-center gap-3 font-display font-extrabold">
+  <div class="app-shell min-h-screen xl:grid xl:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]">
+    <aside class="sidebar contents min-w-0 flex-col bg-surface xl:flex" aria-label="Menu da conta">
+      <div class="brand hidden items-center gap-3 font-display font-extrabold xl:flex">
         <span class="brand-mark grid place-items-center" aria-hidden="true">M</span>
         <span>Minha Fintech</span>
       </div>
 
-      <div class="account-note rounded-2xl">
+      <div class="account-note hidden rounded-2xl xl:block">
         <p>Conta pessoal</p>
         <p class="font-semibold">Seu dinheiro em dia</p>
       </div>
 
       <nav class="dashboard-nav" aria-label="Navegação principal">
-        <ul class="grid grid-cols-2 gap-2 lg:grid-cols-1">
+        <ul class="nav-list grid grid-cols-4 xl:grid-cols-1 xl:gap-2">
           <li><a class="nav-item nav-current" href="#conteudo" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-layout-grid"></use></svg><span>Visão geral</span></a></li>
-          <li><span class="nav-item" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right-left"></use></svg><span>Movimentações</span></span></li>
-          <li><span class="nav-item" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-layers"></use></svg><span>Dívidas</span></span></li>
-          <li><span class="nav-item" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart-no-axes-column-increasing"></use></svg><span>Relatórios</span></span></li>
+          <li><span class="nav-item" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right-left"></use></svg><span>Movimentações</span></span></li>
+          <li><span class="nav-item" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-layers"></use></svg><span>Dívidas</span></span></li>
+          <li><span class="nav-item" role="link" aria-disabled="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart-no-axes-column-increasing"></use></svg><span>Relatórios</span></span></li>
         </ul>
       </nav>
 
-      <div class="sidebar-footer mt-auto">
+      <div class="sidebar-footer mt-auto hidden xl:block">
         <div class="institutional relative isolate overflow-hidden rounded-2xl">
           <p class="font-display font-bold">Mais clareza.<br>Mais tranquilidade.</p>
           <p>Tudo o que entra e sai,<br>em um só lugar.</p>
@@ -150,41 +150,37 @@
     </aside>
 
     <div class="min-w-0">
-      <header class="topbar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-surface">
-        <p class="flex items-center gap-3 font-semibold">
-          <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#icon-wallet"></use></svg>
-          Conta pessoal
-        </p>
-        <div class="flex items-center gap-4 sm:gap-6">
-          <p class="topbar-date flex items-center gap-3 text-muted">
+      <header class="topbar flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface xl:gap-x-4">
+        <div class="topbar-account flex items-center gap-2 sm:gap-3">
+          <span class="brand-mark grid place-items-center font-display font-extrabold xl:hidden" aria-hidden="true">M</span>
+          <div>
+            <p class="topbar-brand font-display font-extrabold xl:hidden">Minha Fintech</p>
+            <p class="topbar-account-label flex items-center gap-1.5 xl:gap-3 xl:font-semibold">
+              <svg class="icon text-brand" aria-hidden="true" focusable="false"><use href="#icon-wallet"></use></svg>
+              Conta pessoal
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-4 xl:gap-6">
+          <p class="topbar-date flex items-center gap-1.5 text-muted sm:gap-3">
             <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar-days"></use></svg>
             <time datetime="2026-10">Outubro de 2026</time>
           </p>
           <div class="profile flex items-center gap-3 sm:gap-4">
             <span class="avatar grid place-items-center font-display font-extrabold" aria-hidden="true">VA</span>
-            <span class="font-semibold">Victor Augusto</span>
+            <span class="sr-only font-semibold sm:not-sr-only">Victor Augusto</span>
           </div>
         </div>
       </header>
 
-      <main id="conteudo" tabindex="-1" class="dashboard mx-auto grid min-w-0">
-        <div class="intro flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
-          <div>
-            <h1 class="page-title font-display font-extrabold">Visão geral</h1>
-            <p class="intro-desc mt-1 text-muted">Seu dinheiro, com clareza. Acompanhe o que acontece neste mês.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-3 xl:gap-4">
-            <button class="control period-control" type="button" disabled title="Período fixo nesta demonstração">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar-days"></use></svg><time datetime="2026-10">Outubro de 2026</time><svg class="icon chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg>
-            </button>
-            <button class="control new-control" type="button" disabled title="Cadastro indisponível nesta demonstração">
-              <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>Nova movimentação
-            </button>
-          </div>
+      <main id="conteudo" tabindex="-1" class="dashboard mx-auto grid min-w-0 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div class="intro">
+          <h1 class="page-title font-display font-extrabold">Visão geral</h1>
+          <p class="intro-desc mt-1 text-muted">Seu dinheiro, com clareza. Acompanhe o que acontece neste mês.</p>
         </div>
 
-        <section class="dashboard-grid grid min-w-0 sm:grid-cols-2 xl:grid-cols-[1.18fr_1fr_1fr]" aria-label="Indicadores financeiros">
-          <article class="metric balance relative isolate flex min-w-0 items-center overflow-hidden rounded-2xl sm:col-span-2 xl:col-span-1">
+        <section class="dashboard-grid metrics grid min-w-0 min-[360px]:grid-cols-2 md:col-span-2 md:row-start-2 md:grid-cols-[1.18fr_1fr_1fr]" aria-label="Indicadores financeiros">
+          <article class="metric balance relative isolate flex min-w-0 items-center overflow-hidden rounded-2xl min-[360px]:col-span-2 md:col-span-1">
             <span class="metric-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-wallet"></use></svg></span>
             <div>
               <h2>Saldo disponível</h2>
@@ -210,9 +206,18 @@
           </article>
         </section>
 
-        <div class="dashboard-grid grid min-w-0 xl:grid-cols-[1.55fr_1fr]">
+        <div class="flex items-center gap-4 self-center md:col-start-2 md:row-start-1">
+          <button class="control period-control hidden xl:inline-flex" type="button" disabled title="Período fixo nesta demonstração">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-calendar-days"></use></svg><time datetime="2026-10">Outubro de 2026</time><svg class="icon chevron" aria-hidden="true" focusable="false"><use href="#icon-chevron-down"></use></svg>
+          </button>
+          <button class="control new-control inline-flex w-full md:w-auto" type="button" disabled title="Cadastro indisponível nesta demonstração">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-plus"></use></svg>Nova movimentação
+          </button>
+        </div>
+
+        <div class="dashboard-grid grid min-w-0 md:col-span-2 lg:grid-cols-[1.55fr_1fr]">
           <section class="surface chart-card min-w-0" aria-labelledby="cash-title">
-            <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+            <div class="cash-heading flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
               <div class="flex items-start gap-3">
                 <span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-chart-no-axes-column"></use></svg></span>
                 <div>
@@ -234,22 +239,22 @@
                   <span class="chart-bar income-bar h-[calc(2200/3000*100%)]"></span>
                   <span class="chart-bar expense-bar h-[calc(950/3000*100%)]"></span>
                 </div>
-                <span class="week-label">Semana 1</span>
+                <span class="week-label"><span class="max-[380px]:hidden">Semana</span><span class="min-[380px]:hidden">Sem.</span> 1</span>
                 <div class="week-bars">
                   <span class="chart-bar income-bar h-[calc(1800/3000*100%)]"></span>
                   <span class="chart-bar expense-bar h-[calc(850/3000*100%)]"></span>
                 </div>
-                <span class="week-label">Semana 2</span>
+                <span class="week-label"><span class="max-[380px]:hidden">Semana</span><span class="min-[380px]:hidden">Sem.</span> 2</span>
                 <div class="week-bars">
                   <span class="chart-bar income-bar h-[calc(2400/3000*100%)]"></span>
                   <span class="chart-bar expense-bar h-[calc(1050/3000*100%)]"></span>
                 </div>
-                <span class="week-label">Semana 3</span>
+                <span class="week-label"><span class="max-[380px]:hidden">Semana</span><span class="min-[380px]:hidden">Sem.</span> 3</span>
                 <div class="week-bars">
                   <span class="chart-bar income-bar h-[calc(1400/3000*100%)]"></span>
                   <span class="chart-bar expense-bar h-[calc(670/3000*100%)]"></span>
                 </div>
-                <span class="week-label">Semana 4</span>
+                <span class="week-label"><span class="max-[380px]:hidden">Semana</span><span class="min-[380px]:hidden">Sem.</span> 4</span>
               </div>
               <div class="sr-only">
                 <table>
@@ -328,8 +333,8 @@
           </section>
         </div>
 
-        <section class="surface transactions min-w-0" aria-labelledby="transactions-title">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <section class="surface transactions min-w-0 md:col-span-2" aria-labelledby="transactions-title">
+          <div class="transactions-heading flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <div class="flex items-center gap-3 sm:gap-4">
               <span class="section-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-clock"></use></svg></span>
               <h2 id="transactions-title" class="section-title">Últimas movimentações</h2>
@@ -338,53 +343,53 @@
               Ver todas <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"></use></svg>
             </button>
           </div>
-          <table class="transaction-table w-full text-left" aria-labelledby="transactions-title">
+          <table class="transaction-table w-full text-left" role="table" aria-labelledby="transactions-title">
             <colgroup>
               <col class="transaction-description">
               <col class="transaction-category">
               <col class="transaction-date">
               <col>
             </colgroup>
-            <thead class="sr-only">
-              <tr><th scope="col">Descrição</th><th scope="col">Categoria</th><th scope="col">Data</th><th scope="col">Valor</th></tr>
+            <thead class="sr-only" role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader">Descrição</th><th scope="col" role="columnheader">Categoria</th><th scope="col" role="columnheader">Data</th><th scope="col" role="columnheader">Valor</th></tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row">
+            <tbody role="rowgroup">
+              <tr role="row">
+                <th scope="row" role="rowheader">
                   <span class="flex items-center gap-3 sm:gap-5">
                     <span class="transaction-icon expense-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-shopping-cart"></use></svg></span>
                     <span>Supermercado</span>
                   </span>
                 </th>
-                <td><span class="category-tag">Alimentação</span></td>
-                <td class="text-muted"><time datetime="2026-10-12">12 out</time></td>
-                <td class="transaction-value text-right font-bold tabular-nums text-expense">
+                <td role="cell"><span class="category-tag">Alimentação</span></td>
+                <td role="cell" class="transaction-day text-muted"><time datetime="2026-10-12">12 out</time></td>
+                <td role="cell" class="transaction-value text-right font-bold tabular-nums text-expense">
                   <span class="sr-only">Despesa: </span><span aria-hidden="true">−</span> R$ 540,00
                 </td>
               </tr>
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th scope="row" role="rowheader">
                   <span class="flex items-center gap-3 sm:gap-5">
                     <span class="transaction-icon expense-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-utensils"></use></svg></span>
                     <span>Restaurante</span>
                   </span>
                 </th>
-                <td><span class="category-tag">Alimentação</span></td>
-                <td class="text-muted"><time datetime="2026-10-11">11 out</time></td>
-                <td class="transaction-value text-right font-bold tabular-nums text-expense">
+                <td role="cell"><span class="category-tag">Alimentação</span></td>
+                <td role="cell" class="transaction-day text-muted"><time datetime="2026-10-11">11 out</time></td>
+                <td role="cell" class="transaction-value text-right font-bold tabular-nums text-expense">
                   <span class="sr-only">Despesa: </span><span aria-hidden="true">−</span> R$ 360,00
                 </td>
               </tr>
-              <tr>
-                <th scope="row">
+              <tr role="row">
+                <th scope="row" role="rowheader">
                   <span class="flex items-center gap-3 sm:gap-5">
                     <span class="transaction-icon income-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-briefcase-business"></use></svg></span>
                     <span>Projeto freelance</span>
                   </span>
                 </th>
-                <td><span class="category-tag">Trabalho</span></td>
-                <td class="text-muted"><time datetime="2026-10-10">10 out</time></td>
-                <td class="transaction-value text-right font-bold tabular-nums text-deep">
+                <td role="cell"><span class="category-tag">Trabalho</span></td>
+                <td role="cell" class="transaction-day text-muted"><time datetime="2026-10-10">10 out</time></td>
+                <td role="cell" class="transaction-value text-right font-bold tabular-nums text-deep">
                   <span class="sr-only">Receita: </span><span aria-hidden="true">+</span> R$ 1.000,00
                 </td>
               </tr>

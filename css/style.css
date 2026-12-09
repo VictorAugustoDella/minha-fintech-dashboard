@@ -27,6 +27,8 @@
   --income-fill: #15805b;
   --expense-fill: #a2d7be;
   --track: #e8efeb;
+  --nav-height: 3.875rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 body {
@@ -129,10 +131,6 @@ main:focus-visible {
   background: #d7eee1;
 }
 
-.sidebar-footer {
-  display: none;
-}
-
 .institutional {
   min-height: clamp(10.25rem, 13.4vw, 16rem);
   padding: clamp(1rem, 1.55vw, 1.875rem);
@@ -202,10 +200,6 @@ main:focus-visible {
   padding: .5rem var(--gutter);
 }
 
-.topbar-date {
-  display: none;
-}
-
 .avatar {
   width: clamp(2rem, 2.75vw, 3.25rem);
   aspect-ratio: 1;
@@ -231,7 +225,6 @@ main:focus-visible {
 }
 
 .control {
-  display: inline-flex;
   min-height: clamp(2.625rem, 3.15vw, 3.75rem);
   align-items: center;
   justify-content: center;
@@ -459,6 +452,7 @@ main:focus-visible {
   grid-row: 2;
   text-align: center;
   line-height: 1.25;
+  white-space: nowrap;
 }
 
 .categories {
@@ -547,18 +541,14 @@ main:focus-visible {
   white-space: nowrap;
 }
 
-@media (min-width: 640px) {
-  .topbar-date {
-    display: flex;
-  }
-
+@media (width >= 40rem) {
   .profile {
     border-inline-start: 1px solid #e0e7e3;
     padding-inline-start: clamp(1rem, 1.85vw, 2.25rem);
   }
 }
 
-@media (min-width: 1024px) {
+@media (width >= 80rem) {
   .sidebar {
     position: sticky;
     top: 0;
@@ -569,12 +559,11 @@ main:focus-visible {
   }
 
   .sidebar-footer {
-    display: block;
     padding-top: 2rem;
   }
 }
 
-@media (min-width: 1280px) and (max-height: 850px) {
+@media (width >= 80rem) and (height <= 850px) {
   .dashboard {
     padding-bottom: 1.25rem;
   }
@@ -593,21 +582,300 @@ main:focus-visible {
   }
 }
 
-@media (max-width: 479px) {
-  .transaction-table {
+@media (width < 80rem) {
+  html {
+    scroll-padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 1rem);
+  }
+
+  .dashboard {
+    padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 1.25rem);
+  }
+
+  .dashboard-nav {
+    position: fixed;
+    z-index: 2;
+    inset: auto 0 0;
+    min-height: calc(var(--nav-height) + var(--safe-bottom));
+    padding: .25rem max(.375rem, env(safe-area-inset-right)) calc(.25rem + var(--safe-bottom))
+      max(.375rem, env(safe-area-inset-left));
+    border-top: 1px solid #e0e7e3;
+    border-radius: 1rem 1rem 0 0;
+    background: #fff;
+    box-shadow: 0 -2px 8px #192e2707;
+  }
+
+  .nav-list {
+    max-width: 42rem;
+    margin-inline: auto;
+    gap: .25rem;
+  }
+
+  .nav-item {
+    min-height: 3.3125rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: .25rem;
+    padding: .25rem .0625rem;
+    border-radius: .75rem;
+    font-size: clamp(.625rem, 2.65vw, .8125rem);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .nav-item .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .nav-item:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .topbar-brand {
+    font-size: 1.125rem;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+
+  .topbar-account-label {
+    color: #4d6258;
+    font-size: var(--body-small);
+  }
+
+  .topbar-account-label .icon,
+  .topbar-date .icon {
+    width: 1em;
+    height: 1em;
+  }
+
+  .topbar-date {
+    white-space: nowrap;
+  }
+
+  .new-control {
+    min-height: 2.75rem;
+  }
+}
+
+@media (40rem <= width < 80rem) {
+  .topbar {
+    min-height: 4.25rem;
+  }
+
+  .nav-item .icon {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .metrics .metric-value {
+    font-size: clamp(1.5rem, 2.3vw, 1.875rem);
+  }
+
+  .metrics .balance .metric-value {
+    font-size: clamp(1.875rem, 2.7vw, 2.25rem);
+  }
+}
+
+@media (width < 40rem) {
+  :root {
+    --gutter: clamp(.75rem, 4vw, 1.25rem);
+    --grid-gap: .75rem;
+    --card-padding: clamp(.75rem, 3.65vw, 1rem);
+  }
+
+  .topbar {
+    min-height: 3.75rem;
+    padding-inline-start: max(var(--gutter), env(safe-area-inset-left));
+    padding-inline-end: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  .topbar-brand {
+    font-size: clamp(.9375rem, 4vw, 1.125rem);
+  }
+
+  .topbar-account-label,
+  .topbar-date {
+    font-size: clamp(.6875rem, 2.95vw, .8125rem);
+  }
+
+  .topbar-account .brand-mark,
+  .avatar {
+    border-radius: .625rem;
+  }
+
+  .avatar {
+    font-size: .8125rem;
+  }
+
+  .dashboard {
+    padding-top: 1rem;
+    padding-inline-start: max(var(--gutter), env(safe-area-inset-left));
+    padding-inline-end: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  .intro-desc {
+    max-width: 48ch;
+  }
+
+  .metrics .metric {
+    min-height: 4.5rem;
+    padding: .75rem;
+  }
+
+  .metrics .balance {
+    min-height: 6.25rem;
+    padding: 1rem;
+  }
+
+  .balance .metric-value {
+    font-size: clamp(1.75rem, 7.7vw, 2.25rem);
+  }
+
+  .metrics .surface .metric-icon {
+    width: 2rem;
+    border-radius: .625rem;
+  }
+
+  .metrics .surface .metric-icon .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .metrics .surface {
+    gap: .5rem;
+  }
+
+  .metrics .surface h2 {
     font-size: .75rem;
   }
 
-  .transaction-icon {
+  .metrics .surface .metric-value {
+    font-size: clamp(1.0625rem, 4.4vw, 1.375rem);
+  }
+
+  .chart-card {
+    min-height: auto;
+  }
+
+  .cash-plot {
+    grid-template-rows: clamp(6.75rem, 27vw, 8.5rem) auto;
+    margin-top: 1.25rem;
+    font-size: .75rem;
+  }
+
+  .chart-bar {
+    width: min(40%, 1.625rem);
+    border-radius: .375rem .375rem .125rem .125rem;
+  }
+
+  .legend {
+    min-height: 1rem;
+    font-size: .75rem;
+  }
+
+  .transactions-heading {
+    flex-wrap: nowrap;
+    gap: .5rem;
+  }
+
+  .transactions-heading > div {
+    gap: .5rem;
+  }
+
+  .transactions-heading .section-title {
+    font-size: clamp(1.125rem, 4.6vw, 1.25rem);
+    text-wrap: wrap;
+  }
+
+  .transactions-heading .all-control {
+    min-height: 2.75rem;
+    flex: none;
+    gap: .25rem;
+    font-size: .75rem;
+  }
+
+  .all-control .icon {
+    width: .875rem;
+    height: .875rem;
+  }
+
+  .transaction-table {
+    --transaction-icon-width: 2rem;
+    --transaction-icon-gap: .5rem;
+    display: block;
+  }
+
+  .transaction-table colgroup {
     display: none;
   }
 
-  .transaction-description { width: 34%; }
-  .transaction-category { width: 25%; }
-  .transaction-date { width: 13%; }
+  .transaction-table tbody {
+    display: block;
+  }
+
+  .transaction-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: .5rem;
+    padding-block: .5rem;
+  }
+
+  .transaction-table tbody tr + tr {
+    border-top: 1px solid #e7eeea;
+  }
+
+  .transaction-table tbody tr + tr > * {
+    border: 0;
+  }
+
+  .transaction-table tbody th,
+  .transaction-table td {
+    padding: 0;
+  }
+
+  .transaction-table tbody th {
+    grid-area: 1 / 1;
+  }
+
+  .transaction-table tbody th > span {
+    gap: var(--transaction-icon-gap);
+  }
+
+  .transaction-table tbody td:nth-child(2) {
+    grid-area: 2 / 1;
+    padding-inline-start: calc(var(--transaction-icon-width) + var(--transaction-icon-gap));
+  }
+
+  .transaction-day {
+    grid-area: 2 / 2;
+    text-align: end;
+    font-size: .75rem;
+  }
+
+  .transaction-value {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+
+  .transaction-icon {
+    width: var(--transaction-icon-width);
+    height: 1.75rem;
+    border-radius: .625rem;
+  }
 
   .category-tag {
-    padding-inline: .25rem;
-    font-size: inherit;
+    padding-inline: .5rem;
+    font-size: .6875rem;
+  }
+}
+
+@media (width < 30rem) {
+  .cash-heading {
+    flex-direction: column;
+  }
+
+  .legend {
+    margin-inline-start: 2.75rem;
   }
 }
