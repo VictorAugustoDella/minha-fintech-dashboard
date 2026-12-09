@@ -132,10 +132,10 @@ main:focus-visible {
 }
 
 .institutional {
-  min-height: clamp(10.25rem, 13.4vw, 16rem);
+  min-height: clamp(9rem, 12vw, 13.5rem);
   padding: clamp(1rem, 1.55vw, 1.875rem);
-  background: linear-gradient(145deg, #195547, #206b52);
-  color: #fff;
+  background: #e8f3ed;
+  color: #123d30;
 }
 
 .institutional::before {
@@ -145,8 +145,8 @@ main:focus-visible {
   z-index: -1;
   height: 74%;
   border-radius: 55% 40% 0 0;
-  background: #58ad82;
-  opacity: .23;
+  background: #71ae94;
+  opacity: .15;
   transform: rotate(-19deg);
 }
 
@@ -158,7 +158,7 @@ main:focus-visible {
 
 .institutional p + p {
   margin-top: .5rem;
-  color: #edf8f1;
+  color: #415f52;
   font-size: var(--body-small);
 }
 
@@ -175,8 +175,8 @@ main:focus-visible {
 .institutional-bars span {
   width: clamp(.5rem, .82vw, 1rem);
   border-radius: .25rem;
-  background: #85cbaa;
-  opacity: .65;
+  background: #599777;
+  opacity: .44;
 }
 
 .institutional-bars span:nth-child(1) { height: 34%; }
@@ -561,6 +561,34 @@ main:focus-visible {
   .sidebar-footer {
     padding-top: 2rem;
   }
+
+  .cash-plot,
+  .legend {
+    font-size: clamp(.875rem, .93vw, 1.125rem);
+  }
+}
+
+@media (width >= 136rem) {
+  .app-shell {
+    --wide-width: min(100%, clamp(112rem, 83vw, 156rem));
+    --wide-inset: clamp(0px, calc((100% - 112rem) / 8), 6rem);
+  }
+
+  .topbar {
+    padding-inline-start: calc(var(--gutter) + var(--wide-inset));
+    padding-inline-end: calc(var(--gutter) + 100% - var(--wide-width) - var(--wide-inset));
+  }
+
+  .dashboard {
+    width: var(--wide-width);
+    max-width: none;
+    margin-inline: var(--wide-inset) auto;
+  }
+
+  .cash-plot {
+    max-width: 76rem;
+    margin-inline: auto;
+  }
 }
 
 @media (width >= 80rem) and (height <= 850px) {
@@ -573,7 +601,7 @@ main:focus-visible {
   }
 
   .cash-plot {
-    margin-top: 1.25rem;
+    margin-top: 1rem;
   }
 
   .transaction-table tbody th,
@@ -877,5 +905,11 @@ main:focus-visible {
 
   .legend {
     margin-inline-start: 2.75rem;
+  }
+}
+
+@media (22.5rem <= width < 23.75rem) {
+  .metrics .surface {
+    padding-inline: .5rem;
   }
 }
