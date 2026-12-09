@@ -1,0 +1,15 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@theme {
+  --color-canvas: #f4f6f5;
+  --color-surface: #fff;
+  --color-line: #e0e7e3;
+  --color-ink: #192e27;
+  --color-muted: #5d7067;
+  --color-brand: #15805b;
+  --color-deep: #123d30;
+  --color-expense: #ab4249;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-display: Manrope, Inter, system-ui, sans-serif;
+}
